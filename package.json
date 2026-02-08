@@ -1,0 +1,149 @@
+{
+  "name": "opus-worktree",
+  "displayName": "Opus Worktree",
+  "description": "Run Claude Code sessions inside git worktrees from a single VS Code panel.",
+  "version": "0.1.1",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "homepage": "https://example.com/claude-wt-launcher",
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/your-repo.git"
+  },
+  "bugs": {
+    "url": "https://example.com/your-repo/issues"
+  },
+  "keywords": [
+    "git",
+    "worktree",
+    "claude",
+    "automation"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:claudeWt.start",
+    "onView:claudeWt.launcher",
+    "onCommand:claudeWt.merge",
+    "onCommand:claudeWt.delete",
+    "onCommand:claudeWt.openTerminal"
+  ],
+  "main": "./out/extension.js",
+  "files": [
+    "out/**",
+    "media/**",
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "node_modules/@vscode/codicons/dist/**"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeWt.start",
+        "title": "Claude Worktree: Start Session"
+      },
+      {
+        "command": "claudeWt.merge",
+        "title": "Claude Worktree: Merge Session"
+      },
+      {
+        "command": "claudeWt.delete",
+        "title": "Claude Worktree: Delete Session"
+      },
+      {
+        "command": "claudeWt.openTerminal",
+        "title": "Claude Worktree: Open Claude Terminal"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claudeWt",
+          "title": "Opus WT",
+          "icon": "media/claude-wt.svg"
+        }
+      ]
+    },
+    "views": {
+      "claudeWt": [
+        {
+          "id": "claudeWt.launcher",
+          "name": "Launcher",
+          "type": "webview"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "claudeWt.launcher",
+        "contents": "Start a Claude worktree session.\n[Start Session](command:claudeWt.start)"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Worktree Launcher",
+      "properties": {
+        "claudeWt.worktreeBaseDir": {
+          "type": "string",
+          "default": ".wt",
+          "description": "Base directory for worktrees. Supports ${repoRoot}."
+        },
+        "claudeWt.worktreePrefix": {
+          "type": "string",
+          "default": "wt-",
+          "description": "Prefix for worktree folder names."
+        },
+        "claudeWt.mainBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Main branch to merge into."
+        },
+        "claudeWt.autoAddWorkspaceFolder": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically add the worktree folder to the current workspace."
+        },
+        "claudeWt.claudeCommand": {
+          "type": "string",
+          "default": "claude",
+          "description": "Claude CLI command to run."
+        },
+        "claudeWt.claudeArgs": {
+          "type": "string",
+          "default": ".",
+          "description": "Arguments passed to Claude CLI."
+        },
+        "claudeWt.autoPromptOnView": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically prompt for a session when the Activity Bar view is opened."
+        }
+      }
+    },
+    "menus": {}
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "package": "npx @vscode/vsce package",
+    "install:local": "node ./scripts/install-local.js",
+    "reinstall:local": "npm run compile && npm run package && npm run install:local"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.36"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.11.30",
+    "typescript": "^5.3.3"
+  }
+}
